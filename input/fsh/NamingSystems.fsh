@@ -227,3 +227,37 @@ Usage: #definition
 * uniqueId[0].type = #uri
 * uniqueId[=].value = "https://dhp.uz/fhir/core/sid/reg/uz/cancer"
 * uniqueId[=].preferred = true
+
+Instance: blood-donor-identifier-system
+InstanceOf: NamingSystem
+Description: "Donor identifier system for the Blood Management component"
+Usage: #definition
+* url = "https://terminology.dhp.uz/fhir/integrations/NamingSystem/blood-donor-identifier-system"
+* name = "BloodDonorIdentifierSystem"
+* status = #active
+* kind = #identifier
+* date = "2026-09-28"
+* publisher = "Uzinfocom"
+* responsible = "Uzinfocom"
+* usage = "Internal donor number assigned by the blood service information system (e.g. VT-00055). Follows the dhp.uz patient identifier namespace (sid/pid). Does not replace the national identifier (PINFL), which remains the primary means of identification."
+* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
+* uniqueId[0].type = #uri
+* uniqueId[0].value = "https://dhp.uz/fhir/core/sid/pid/uz/blood"
+* uniqueId[0].preferred = true
+
+Instance: blood-identifier-system
+InstanceOf: NamingSystem
+Description: "Business identifier system for the Blood Management component"
+Usage: #definition
+* url = "https://terminology.dhp.uz/fhir/integrations/NamingSystem/blood-identifier-system"
+* name = "BloodIdentifierSystem"
+* status = #active
+* kind = #identifier
+* date = "2026-09-28"
+* publisher = "Uzinfocom"
+* responsible = "Uzinfocom"
+* usage = "Business-identifier system for clinical and logistic records of the blood service: donation events, blood product units, component requests, supply deliveries and transfusion protocols. Person identities use the pid system instead."
+* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
+* uniqueId[0].type = #uri
+* uniqueId[0].value = "https://dhp.uz/fhir/core/sid/uz/blood"
+* uniqueId[0].preferred = true
