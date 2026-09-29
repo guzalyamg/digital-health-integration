@@ -18,7 +18,7 @@ Description: "Blood donation session. Records the collection of whole blood or o
 * identifier[donationId].value 1..1
 * identifier[donationId] ^short = "Donation event identifier, referenced from BiologicallyDerivedProduct.biologicalSourceEvent"
 
-// ==================== What was done ====================
+// ======================== What was done ====================
 * code 1..1 MS
 * code from BloodCollectionMethodVS (required)
 * code ^short = "Collection method: whole blood, plasmapheresis or plateletpheresis"
@@ -27,10 +27,11 @@ Description: "Blood donation session. Records the collection of whole blood or o
 * category from DonationCompensationTypeVS (extensible)
 * category ^short = "Compensation type of the donation: voluntary or compensated"
 
+// have to do: bind to deferral reasons VS when we make it, same list is used here
 * statusReason MS
 * statusReason ^short = "Why the collection was not completed or was interrupted — reuses the donor deferral reasons"
 
-// ==================== Who and when ====================
+// ========================== Who and when =======================
 * subject only Reference(BloodDonorPatient)
 * subject ^short = "The donor — not to be confused with the recipient in BloodTransfusionProcedure"
 

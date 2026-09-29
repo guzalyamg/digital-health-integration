@@ -19,6 +19,7 @@ Description: "Transfusion protocol. Records the administration of a blood compon
 * identifier[transfusionId] ^short = "Transfusion protocol number"
 
 // ==================== What was done ====================
+// have to do: need to narrow this to transfusion codes we use
 * code 1..1 MS
 * code ^short = "Type of transfusion: red cells, plasma, platelets or cryoprecipitate"
 
@@ -57,6 +58,7 @@ Description: "Transfusion protocol. Records the administration of a blood compon
 
 // ==================== Traceability ====================
 * used 1..* MS
+// have to do: change to our product profiles when they are done
 * used only CodeableReference(BiologicallyDerivedProduct)
 * used ^short = "The unit of blood component that was transfused"
 * used ^comment = "The key traceability element: the donor is reached through it. For whole blood and apheresis products the chain is short — used leads to the donation product whose collection.source names the donor. For components obtained by processing it is one step longer, through parent to the original donation. There is deliberately no separate donor element on the protocol, so that the reference is not stored in two places where the two could diverge."
@@ -96,3 +98,17 @@ Description: "Example transfusion of packed red blood cells for anaemia, complet
 * outcome = $sct#385669000 "Successful"
 
 * note[0].text = "No adverse reaction observed during or after transfusion."
+
+
+
+// have to do: temporary, change to BloodComponentProduct later when itll be added
+Instance: rbc-0088231
+InstanceOf: BiologicallyDerivedProduct
+Usage: #example
+Title: "Blood Component Unit Example"
+Description: "Example unit of packed red blood cells referenced from the transfusion protocol."
+
+* identifier[0].system = $blood-id
+* identifier[=].value = "BB-DON-2025-00123"
+* productCode = $sct#431069006 "Packed red blood cells"
+* expirationDate = "2025-09-20T23:59:00+05:00"
