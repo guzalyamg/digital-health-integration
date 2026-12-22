@@ -13,6 +13,7 @@ Har bir so'rovda holat, `order` niyati, dalil yig'ish so'rovi kodi, mavzu va tav
 #### Har bir Task qo'llab-quvvatlashi kerak
 
 - holat (requested / completed / cancelled / entered-in-error)
+- so'rovni yaratgan Sog'liqni saqlash vazirligi xodimi
 - so'rov bajarilgan yoki bekor qilingan sana
 - so'rovni bekor qilish sababi (endi kerak emas / xato yaratilgan)
 - bajarildi deb belgilashda yoziladigan izoh
@@ -43,6 +44,9 @@ Tasdiqlangan holat bo'yicha yaratilgan yangi so'rov `requested` holatida bo'ladi
   },
   "description": "Oshxonada ichak infeksiyasi: ovqat va suv namunalarini olish",
   "authoredOn": "2026-11-18",
+  "requester": {
+    "reference": "PractitionerRole/example-public-health-ministry-employee-role"
+  },
   "input": [
     {
       "type": {
@@ -62,18 +66,25 @@ Tasdiqlangan holat bo'yicha yaratilgan yangi so'rov `requested` holatida bo'ladi
 }
 ```
 
-So'rov takroriy yoki noto'g'ri asos bilan yaratilgan bo'lsa, xodim uni xato yaratilgan deb bekor qiladi; sabab majburiy. Endi kerak bo'lmagan so'rov sabab bilan `cancelled` holatini oladi:
+So'rov takroriy yoki noto'g'ri asos bilan yaratilgan bo'lsa, xodim uni xato yaratilgan deb bekor qiladi; sabab majburiy. Endi kerak bo'lmagan so'rov sabab bilan `cancelled` holatini oladi. Xodim ikkita sababdan birini tanlaydi, ular `statusReason.concept` ichida SNOMED CT kodlari bilan yuboriladi: `410529002` (endi kerak emas) `cancelled` holati bilan, `723510000` (xato yaratilgan) `entered-in-error` holati bilan:
 
 ```json
 {
   "status": "entered-in-error",
   "lastModified": "2026-11-19",
   "statusReason": {
-    "text": "Xato yaratilgan: takroriy so'rov"
+    "concept": {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "723510000"
+        }
+      ]
+    }
   }
 }
 ```
 
-To'liq misollar: [bajarilgan so'rov](Task-example-public-health-evidence-request.html), [xato yaratilgan so'rov](Task-example-public-health-evidence-request-cancelled.html).
+To'liq misollar: [bajarilgan so'rov](Task-example-public-health-evidence-request.html), [xato yaratilgan so'rov](Task-example-public-health-evidence-request-cancelled.html), [SEX LIS dagi ichimlik suvi natijasi bo'yicha yangi so'rov](Task-example-public-health-evidence-request-specimen-result.html).
 
 So'rovlarni o'qish va yangilash — [Quick Start](#quick-start) bo'limida.

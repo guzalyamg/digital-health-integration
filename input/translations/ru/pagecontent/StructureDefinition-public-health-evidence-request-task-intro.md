@@ -13,6 +13,7 @@ Must Support означает, что система должна заполня
 #### Каждый Task должен поддерживать
 
 - статус (requested / completed / cancelled / entered-in-error)
+- сотрудника Минздрава, который создал запрос
 - дату выполнения или отмены запроса
 - причину отмены запроса (больше не нужен / создан ошибочно)
 - комментарий при отметке о выполнении
@@ -43,6 +44,9 @@ Must Support означает, что система должна заполня
   },
   "description": "Oshxonada ichak infeksiyasi: ovqat va suv namunalarini olish",
   "authoredOn": "2026-11-18",
+  "requester": {
+    "reference": "PractitionerRole/example-public-health-ministry-employee-role"
+  },
   "input": [
     {
       "type": {
@@ -62,18 +66,25 @@ Must Support означает, что система должна заполня
 }
 ```
 
-Если запрос оказался дубликатом или создан с неверным основанием, сотрудник отменяет его как созданный ошибочно; причина обязательна. Запрос, который больше не нужен, получает статус `cancelled` с причиной:
+Если запрос оказался дубликатом или создан с неверным основанием, сотрудник отменяет его как созданный ошибочно; причина обязательна. Запрос, который больше не нужен, получает статус `cancelled` с причиной. Сотрудник выбирает одну из двух причин, они передаются кодами SNOMED CT в `statusReason.concept`: `410529002` (больше не нужен) со статусом `cancelled`, `723510000` (создан ошибочно) со статусом `entered-in-error`:
 
 ```json
 {
   "status": "entered-in-error",
   "lastModified": "2026-11-19",
   "statusReason": {
-    "text": "Xato yaratilgan: takroriy so'rov"
+    "concept": {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "723510000"
+        }
+      ]
+    }
   }
 }
 ```
 
-Полные примеры: [выполненный запрос](Task-example-public-health-evidence-request.html), [запрос, созданный ошибочно](Task-example-public-health-evidence-request-cancelled.html).
+Полные примеры: [выполненный запрос](Task-example-public-health-evidence-request.html), [запрос, созданный ошибочно](Task-example-public-health-evidence-request-cancelled.html), [новый запрос по результату исследования питьевой воды из ЛИС СЭС](Task-example-public-health-evidence-request-specimen-result.html).
 
 Чтение и обновление запросов — в разделе [Quick Start](#quick-start).

@@ -11,11 +11,14 @@ Description: "Evidence collection request that a Ministry of Health employee cre
 * ^experimental = true
 * ^status = #draft
 * ^date = "2026-12-11"
-* ^publisher = "Uzinfocom"
 
 * authoredOn 1..1
 * authoredOn ^short = "Date the request was created; shown in the list of requests"
 
-* statusReason ^short = "Reason the request was cancelled: no longer needed or created in error"
+* status from PublicHealthEvidenceRequestTaskStatusVS (required)
+
+* statusReason from PublicHealthEvidenceRequestTaskStatusReasonVS (required)
+* statusReason ^short = "Reason the employee chose when cancelling the request: no longer needed or created in error"
+* statusReason.concept 1..1 MS
 
 * obeys public-health-task-1

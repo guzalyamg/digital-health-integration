@@ -11,6 +11,7 @@ Each request requires a status, the intent `order`, the evidence collection requ
 #### Each Task Must Support
 
 - status (requested / completed / cancelled / entered-in-error)
+- Ministry of Health employee who created the request
 - date the request was completed or cancelled
 - reason the request was cancelled (no longer needed / created in error)
 - comment added when the request is marked as completed
@@ -41,6 +42,9 @@ A new request, created from a confirmed case, has the status `requested`:
   },
   "description": "Oshxonada ichak infeksiyasi: ovqat va suv namunalarini olish",
   "authoredOn": "2026-11-18",
+  "requester": {
+    "reference": "PractitionerRole/example-public-health-ministry-employee-role"
+  },
   "input": [
     {
       "type": {
@@ -60,18 +64,25 @@ A new request, created from a confirmed case, has the status `requested`:
 }
 ```
 
-When the request turns out to be a duplicate or to have a wrong basis, the employee cancels it as created in error; the reason is required. A request that is no longer needed gets the status `cancelled` with its reason:
+When the request turns out to be a duplicate or to have a wrong basis, the employee cancels it as created in error; the reason is required. A request that is no longer needed gets the status `cancelled` with its reason. The employee chooses one of two reasons, sent as SNOMED CT codes in `statusReason.concept`: `410529002` (no longer needed) with `cancelled`, `723510000` (created in error) with `entered-in-error`:
 
 ```json
 {
   "status": "entered-in-error",
   "lastModified": "2026-11-19",
   "statusReason": {
-    "text": "Xato yaratilgan: takroriy so'rov"
+    "concept": {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "723510000"
+        }
+      ]
+    }
   }
 }
 ```
 
-Full examples: [completed request](Task-example-public-health-evidence-request.html), [request created in error](Task-example-public-health-evidence-request-cancelled.html).
+Full examples: [completed request](Task-example-public-health-evidence-request.html), [request created in error](Task-example-public-health-evidence-request-cancelled.html), [new request based on a LIS SES drinking water result](Task-example-public-health-evidence-request-specimen-result.html).
 
 See the [Quick Start](#quick-start) for reading and updating requests.
